@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kasir Café Leonardo V2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">☕</div>
+      <h1>Kasir Café Leonardo</h1>
+    </div>
+    <div class="actions">
+      <button id="history-btn" class="ghost">Riwayat</button>
+      <button id="checkout-btn" class="primary">Checkout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card menu-card">
+      <h2>Menu</h2>
+      <div id="menu-list" class="menu-list"></div>
+    </section>
+
+    <section class="card cart-card">
+      <h2>Keranjang Pesanan</h2>
+      <ul id="cart-list" class="cart-list"></ul>
+
+      <div class="cart-footer">
+        <div class="total-row">
+          <span>Total</span>
+          <strong id="total">Rp0</strong>
+        </div>
+        <div class="small-note">Klik item untuk menambah jumlah. Tekan ❌ untuk hapus.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Riwayat -->
+  <div id="history-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Riwayat Transaksi</h3>
+        <button id="close-history" class="ghost">Tutup</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <small>© 2025 Kasir Café Leonardo — Dibuat oleh Rasya</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
