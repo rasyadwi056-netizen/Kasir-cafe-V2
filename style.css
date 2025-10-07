@@ -1,0 +1,118 @@
+:root{
+  --bg:#faf6f3;
+  --card:#ffffff;
+  --accent:#b77b57;
+  --accent-2:#d49873;
+  --muted:#7a6a63;
+  --glass: rgba(255,255,255,0.7);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, Arial, sans-serif;
+  background:linear-gradient(180deg,var(--bg),#fff);
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Topbar */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 20px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:white;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:48px;height:48px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,0.15);backdrop-filter:blur(4px);
+  font-size:22px;
+}
+.topbar h1{font-size:20px;margin:0}
+.actions{display:flex;gap:10px;align-items:center}
+button{cursor:pointer;border:0;padding:10px 14px;border-radius:10px;font-weight:600}
+.primary{background:#fff;color:var(--accent);box-shadow:0 6px 14px rgba(183,123,87,0.18)}
+.ghost{background:transparent;color:rgba(255,255,255,0.95);border:1px solid rgba(255,255,255,0.12)}
+
+/* Layout */
+.container{
+  display:flex;
+  gap:20px;
+  padding:28px;
+  max-width:1100px;margin:20px auto;
+  flex-wrap:wrap;
+  align-items:flex-start;
+}
+.card{
+  background:var(--card);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 8px 24px rgba(30,30,30,0.06);
+}
+
+/* Menu */
+.menu-card{flex:1 1 520px}
+.menu-list{display:flex;flex-wrap:wrap;gap:12px;padding-top:12px}
+.menu-item{
+  min-width:140px;
+  padding:12px 14px;border-radius:12px;
+  background:linear-gradient(180deg,var(--glass),#fff);
+  border:1px solid rgba(0,0,0,0.04);
+  box-shadow:0 6px 18px rgba(0,0,0,0.04);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  transition:transform .12s ease, box-shadow .12s ease;
+  cursor:pointer;
+}
+.menu-item:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,0.08)}
+.menu-item .title{font-weight:700}
+.menu-item .price{font-size:14px;color:var(--muted)}
+
+/* Cart */
+.cart-card{flex:0 0 380px}
+.cart-list{list-style:none;padding:6px 0;margin:6px 0;min-height:120px}
+.cart-item{
+  display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;
+  border:1px solid rgba(0,0,0,0.04);margin-bottom:8px;
+  transition:background .12s ease;
+}
+.cart-item:hover{background:linear-gradient(90deg, rgba(183,123,87,0.03), rgba(212,152,115,0.02))}
+.cart-item .left{display:flex;flex-direction:column}
+.cart-item .name{font-weight:700}
+.cart-item .meta{font-size:13px;color:var(--muted)}
+.btn-del{background:transparent;color:#b77b57;padding:6px 8px;border-radius:8px;border:1px solid rgba(183,123,87,0.15);font-weight:700}
+
+/* Footer inside cart */
+.cart-footer{margin-top:10px}
+.total-row{display:flex;justify-content:space-between;align-items:center;padding-top:8px}
+.small-note{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.35);z-index:80}
+.hidden{display:none}
+.modal-card{width:95%;max-width:720px;background:var(--card);border-radius:14px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,0.18)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.history-list{max-height:60vh;overflow:auto;padding:8px}
+.txn{
+  border-radius:10px;border:1px solid rgba(0,0,0,0.04);
+  padding:12px;margin-bottom:12px;background:linear-gradient(180deg,#fff,#faf6f3)
+}
+.txn h4{margin:0 0 6px 0}
+.txn .items{font-size:14px;color:var(--muted);margin-bottom:8px}
+.txn .meta{font-size:13px;color:var(--muted)}
+
+/* Footer */
+.footer{text-align:center;padding:18px;color:var(--muted);font-size:13px}
+
+/* Responsive */
+@media (max-width:880px){
+  .container{padding:18px}
+  .menu-card{flex-basis:100%}
+  .cart-card{flex-basis:100%}
+  .actions{gap:8px}
+}
